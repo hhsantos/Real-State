@@ -30,6 +30,10 @@ app.use((req, res, next) => {
   res.setHeader('X-Frame-Options', 'DENY');
   res.setHeader('X-XSS-Protection', '1; mode=block');
   res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
+
+  // La web de pruebas no debe salir en buscadores. Solo en *.dev.dreamsite.es: un dominio definitivo sí se indexará.
+  // robots.txt tiene que seguir permitiendo el rastreo, o el buscador no llega a leer esta cabecera.
+  if (req.hostname?.endsWith('.dev.dreamsite.es')) res.setHeader('X-Robots-Tag', 'noindex, nofollow');
   
   next();
 });
